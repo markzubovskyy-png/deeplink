@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Deep Link Generator · Mark Zubovskyy</title>
+<meta name="description" content="Turn any link into one that opens the real app, not Instagram's browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ --green:#1a4731; --green2:#2a6147; --ink:#0d1f16; --body:#3d5c48; --muted:#7a9e89; --line:#c2d8ca; --tint:#eaf3ed; --tint2:#f8faf9 }
+*{ box-sizing:border-box; margin:0; padding:0 }
+body{ font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif; color:var(--ink); background:#fff }
+.wrap{ max-width:560px; margin:0 auto; padding:28px 20px 56px }
+.top{ font:600 11px Inter,sans-serif; letter-spacing:.08em; color:var(--green); padding-bottom:10px; border-bottom:1.5px solid var(--green) }
+.eyebrow{ font:600 11px Inter,sans-serif; letter-spacing:.08em; color:var(--green); text-transform:uppercase; margin-top:28px }
+h1{ font-family:'EB Garamond',Georgia,serif; font-weight:400; font-size:42px; line-height:1.04; margin-top:10px }
+h1 em{ font-style:italic }
+.lede{ color:var(--body); font-size:17px; margin-top:12px }
+.tool{ margin-top:24px; border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--tint2) }
+label{ font:600 11px Inter,sans-serif; letter-spacing:.08em; color:var(--green) }
+input{ width:100%; font:16px Inter,sans-serif; padding:14px; border:1px solid var(--line); border-radius:12px; margin-top:8px; background:#fff; color:var(--ink) }
+input:focus{ outline:2px solid var(--green2); border-color:transparent }
+button{ width:100%; font:600 16px Inter,sans-serif; color:#fff; background:var(--green); border:0; border-radius:12px; padding:14px; margin-top:12px; cursor:pointer }
+button.sec{ background:#fff; color:var(--green); border:1px solid var(--green) }
+.err{ color:#a0614a; font-size:14px; margin-top:8px; display:none }
+#out{ display:none; margin-top:18px; border-top:1px solid var(--line); padding-top:16px }
+.kind{ display:inline-block; font:600 11px Inter,sans-serif; letter-spacing:.06em; color:#fff; background:var(--green2); border-radius:6px; padding:4px 8px }
+.link{ margin-top:10px; font-size:14px; word-break:break-all; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; color:var(--ink) }
+.note{ font-size:14px; color:var(--body); margin-top:10px }
+.steps{ margin-top:30px }
+.step{ display:grid; grid-template-columns:34px 1fr; gap:12px; padding:14px 0; border-bottom:1px solid var(--tint) }
+.n{ width:30px; height:30px; border-radius:50%; background:var(--tint); color:var(--green); font:600 13px Inter,sans-serif; display:flex; align-items:center; justify-content:center }
+.step b{ font-weight:600 }
+.step p{ color:var(--body); font-size:15px; margin-top:2px }
+.why{ margin-top:28px; border-left:3px solid var(--green2); background:var(--tint); padding:14px 16px; border-radius:0 12px 12px 0; color:var(--body); font-size:15px }
+.works{ margin-top:22px; font-size:15px; color:var(--body) }
+.works b{ color:var(--ink) }
+.cta{ margin-top:36px; text-align:left }
+.cta .small{ color:var(--body) }
+.cta .big{ font-family:'EB Garamond',Georgia,serif; font-size:34px; color:var(--green); margin-top:4px }
+.foot{ margin-top:36px; font:500 11px Inter,sans-serif; letter-spacing:.08em; color:var(--muted) }
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top">MARK ZUBOVSKYY</div>
+  <div class="eyebrow">Free tool</div>
+  <h1>Deep Link<br><em>Generator.</em></h1>
+  <p class="lede">Links in your Instagram story or bio open inside Instagram's own browser, where nobody is logged in. Paste your link here and get one that opens the real app instead.</p>
+
+  <div class="tool">
+    <label for="in">YOUR LINK</label>
+    <input id="in" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="err" id="err">That doesn't look like a link. Paste the full address, starting with https://</div>
+    <button id="go">Make my deep link</button>
+    <div id="out">
+      <span class="kind" id="kind"></span>
+      <div class="link" id="res"></div>
+      <button id="copy">Copy link</button>
+      <button class="sec" id="test">Test it</button>
+      <p class="note" id="what"></p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>Paste your normal link above.</b><p>A YouTube video or channel, a Spotify track or podcast, or any website.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Copy the deep link.</b><p>It starts with this page's address. That's normal.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Use it in your story link sticker or your bio.</b><p>Then tap it yourself from Instagram once, on your own phone, to check it opens the app.</p></div></div>
+  </div>
+
+  <div class="why"><b>Why it matters.</b> Inside Instagram's browser people aren't signed in to YouTube, so they can't like, comment or subscribe without logging in first, and most of them stop there. Opened in the real app, it's one tap.</div>
+
+  <p class="works"><b>Opens the app:</b> YouTube, YouTube Music and Spotify links.<br><b>Everything else:</b> opens in the phone's real browser (Safari or Chrome), where people are already logged in.<br><b>Private:</b> your link lives inside the deep link itself. Nothing is stored or tracked.</p>
+
+  <div class="cta">
+    <p class="small">Rather have the whole content system set up for you?</p>
+    <div class="big">DM me TEAM</div>
+    <p class="small">on Instagram, <a href="https://www.instagram.com/mark.zubovskyy/" style="color:var(--green)">@mark.zubovskyy</a>, and we'll see if we're a good fit to work together.</p>
+  </div>
+  <div class="foot">MARK ZUBOVSKYY · FREE DEEP LINK GENERATOR</div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+  if (!base.endsWith('/')) base += '/';
+  function b64e(s) {
+    var bytes = new TextEncoder().encode(s), bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function kind(u) {
+    var h = u.hostname.replace(/^(www|m)\./, '');
+    if (h === 'youtu.be' || h === 'youtube.com' || h === 'music.youtube.com') return 'YouTube';
+    if (h === 'open.spotify.com') return 'Spotify';
+    return null;
+  }
+  function make() {
+    var raw = $('in').value.trim();
+    if (raw && !/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+    var u = null;
+    try { u = new URL(raw); } catch (e) {}
+    if (!u || !/^https?:$/.test(u.protocol) || u.hostname.indexOf('.') < 0) {
+      $('err').style.display = 'block'; $('out').style.display = 'none'; return;
+    }
+    $('err').style.display = 'none';
+    var deep = base + 'go/?l=' + b64e(u.href);
+    var k = kind(u);
+    $('kind').textContent = k ? 'OPENS THE ' + k.toUpperCase() + ' APP' : 'OPENS THE REAL BROWSER';
+    $('res').textContent = deep;
+    $('test').onclick = function () { window.open(deep, '_blank'); };
+    $('what').textContent = k
+      ? 'Tapped inside Instagram, this opens the ' + k + ' app, where people are already logged in.'
+      : 'Tapped inside Instagram, this opens Safari or Chrome instead of Instagram\'s browser.';
+    $('out').style.display = 'block';
+    $('copy').textContent = 'Copy link';
+  }
+  $('go').onclick = make;
+  $('in').addEventListener('keydown', function (e) { if (e.key === 'Enter') make(); });
+  $('copy').onclick = function () {
+    var t = $('res').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      $('copy').textContent = 'Copied ✓';
+    }).catch(function () {
+      var r = document.createRange(); r.selectNodeContents($('res'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $('copy').textContent = 'Selected, now copy it';
+    });
+  };
+})();
+</script>
+</body></html>
